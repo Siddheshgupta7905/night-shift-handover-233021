@@ -1,0 +1,10 @@
+{
+  "ratio_vendors": ["CHARLIE"],
+  "min_down_slots": 2,
+  "down_avail_sec": 0,
+  "merge_touching": false,
+  "maintenance_grace_minutes": 0,
+  "sleep_min_slots": 12,
+  "baseline_min_active_fraction": 0.8,
+  "baseline_min_mean_users": 5
+}
