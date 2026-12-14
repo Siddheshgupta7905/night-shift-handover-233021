@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night shift handover · Network operations</title>
+<link rel="icon" href="data:,">
+<style>/* INCLUDE_CSS */</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 38 38" width="35" height="35" aria-hidden="true"><path fill="none" stroke="#4ee0c4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" d="M3 21h6l5-14 8 24 5-15 3 5h5"/></svg>Network operations<span id="ref"></span></div>
+  <div class="tools"><span class="zoneLabel">Time zone</span><div class="zone" aria-label="Display time zone"><button id="utc" aria-pressed="true">UTC</button><button id="ist" aria-pressed="false">IST</button></div></div>
+</div></header>
+<main class="wrap">
+  <div class="titleRow"><div><h1>Night shift handover</h1><div id="range" class="sub"></div></div>
+    <button id="download" class="action"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>Export report</button></div>
+  <section id="metrics" class="panel" aria-label="Network summary"></section>
+  <section class="panel plot">
+    <div class="row"><h2>Downlink traffic <span class="muted">GB per 5 min</span></h2>
+      <div class="legend" id="inclegend"></div></div>
+    <div class="chartbox" id="networkBox"><canvas id="network" aria-label="Traffic for each five-minute slot with site incidents below"></canvas><div class="tip" hidden></div></div>
+  </section>
+  <section class="panel results" id="results">
+    <nav aria-label="Handover views" id="tabs"></nav>
+    <div id="incidentView">
+      <div class="filters">
+        <div class="search"><input id="incidentSearch" type="search" autocomplete="off" placeholder="Find site or cell" aria-label="Find site or cell"></div>
+        <select id="classification" aria-label="Incident classification"><option value="all">All incidents</option><option value="unplanned">Unplanned</option><option value="planned">Planned</option></select>
+        <select id="sort" aria-label="Sort incidents"><option value="long">Longest first</option><option value="new">Latest first</option><option value="old">Earliest first</option></select>
+        <span class="count" id="resultCount"></span>
+      </div>
+      <div class="split"><div class="scrollTable"><table><thead><tr><th>Site</th><th>Type</th><th id="startLabel">Start</th><th>Duration</th><th>Cells</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <aside id="detail"></aside>
+      </div>
+    </div>
+    <div id="mapView" hidden>
+      <div class="filters">
+        <div class="search"><input id="cellSearch" type="search" placeholder="Find site or cell" aria-label="Filter cell map" autocomplete="off"></div>
+        <select id="cluster" aria-label="Cluster"><option value="">All clusters</option></select>
+        <select id="condition" aria-label="Cell state"><option value="">All states</option></select>
+        <button class="outline" id="resetMap">Reset filters</button><span class="count" id="cellCount"></span>
+      </div>
+      <div class="mapbody">
+        <div id="mapLegend" class="legend"></div>
+        <div class="chartbox" id="mapBox"><canvas id="map" aria-label="Cell rows across five-minute intervals, ordered by cell ID"></canvas><div class="tip" hidden></div></div>
+        <div class="sub" id="mapHint">Select a row to inspect one cell. Use the search field to isolate a site.</div>
+        <div id="cellDetail"></div>
+      </div>
+    </div>
+    <div id="sleepView" hidden><div id="method"></div><div id="sleepGrid"></div></div>
+  </section>
+  <footer><span id="foot"></span><button class="link" id="auditButton">Data checks</button></footer>
+</main>
+<dialog id="audit"><div class="row"><h2>Data checks</h2><button class="outline" id="closeAudit">Close</button></div><div id="checks"></div></dialog>
+<script type="application/json" id="report">/* REPORT */</script>
+<script>/* INCLUDE_JS */</script>
+</body></html>
