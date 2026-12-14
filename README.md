@@ -116,3 +116,33 @@ Throughput divides input rows by the median elapsed seconds, using unrounded tim
 <!-- benchmark-end -->
 
 Run `python benchmark.py` to repeat the measurements. Use `python benchmark.py --write` to refresh this section on another machine. It leaves the normal working cache and saved reports unchanged.
+
+<!-- change-start -->
+## Change request
+
+Place the extra file in `data/kpi_late.csv`. After the original four-worker build,
+run `python change.py` for the two revised answers. Use `python change.py --open`
+for the revised offline console or `python change.py --serve` for the updated API.
+The revised exports go to `changed/`. The original cache and output remain intact.
+
+The offline batch bypasses the normal two-hour limit. The highest numeric ingest
+sequence wins within the batch and against the original reading. Of 92 arrivals,
+69 filled gaps, 23 replaced readings and 0 lost the sequence comparison.
+The revised grid contains 272,209 readings.
+
+The fast path recomputes 29 affected cell histories from indexed SQLite reads.
+This also corrects the delta at the next observation. Unaffected cell runs come
+from the baseline report. A run now needs at least three consecutive down slots
+before overlapping runs merge by site. The merged interval must fit in one
+approved maintenance window. The optional console also replays unchanged
+cached winners for all other metrics and verifies the incremental totals.
+Neither path reads the raw KPI feed again.
+
+| Answer | Result |
+| --- | ---: |
+| A6 · Revised traffic in GB | 69478.50 |
+| A7 · Revised unplanned incidents | 20 |
+
+The revised total is 69,478,502,339,438 bytes across the network.
+There are 26 incidents, including 6 planned.
+<!-- change-end -->

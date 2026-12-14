@@ -6,7 +6,7 @@ const base = Date.parse(report.start_utc);
 const N = traffic.length, day = N/2;
 let zone = "UTC", view = "incident", selected = null, filtered = [], chosen = null;
 const colors = {o:"#6ac6b2",u:"#d94f46",p:"#4276c5",s:"#e49921",d:"#8d426e",".":"#afbcca",x:"#35495c"};
-const descriptions = {o:"Available",u:"Unplanned",p:"Planned",s:"Sleeping suspect",d:"Isolated down",".":"Missing",x:"Decommissioned"};
+const descriptions = {o:"Available",u:"Unplanned",p:"Planned",s:"Sleeping suspect",d:report.change ? "Down under 15 min" : "Isolated down",".":"Missing",x:"Decommissioned"};
 const esc = val => String(val).replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const number = v => Number(v).toLocaleString("en-US");
 const vol = bytes => (bytes / 1e9).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -23,6 +23,11 @@ const status = i => `<span class="state" style="color:${i.planned?"#305fa7":"#b8
 function topSection(){
   $("ref").textContent=report.handover_ref;
   $("range").textContent=range(0,N)+"  ·  2026  ·  "+s.cells+" cells across "+s.sites+" sites";
+  if(report.change){
+    const change=report.change;
+    document.querySelector("h1").textContent="Night shift handover · Revised";
+    $("range").textContent+="  ·  "+change.arrivals+" late rows  ·  "+change.min_down_slots+" consecutive down slots required";
+  }
   let metrics=[
     ["Total traffic",vol(s.traffic_bytes),"GB","48-hour downlink"],
     ["Unplanned incidents",s.unplanned,"",s.planned+" planned · "+s.incidents+" total","#b83c32"],
