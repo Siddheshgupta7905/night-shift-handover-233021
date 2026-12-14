@@ -1,0 +1,11 @@
+*.csv
+data/
+work/
+output/
+changed/
+*.sqlite*
+__pycache__/
+*.pyc
+*.zip
+.env
+.venv/
