@@ -1,11 +1,24 @@
+# Assignment inputs and reports
 *.csv
+*.[cC][sS][vV]
 data/
-work/
 output/
 changed/
+work/
 *.sqlite*
-__pycache__/
-*.pyc
+*.db
 *.zip
-.env
+*.log
+
+# Python and local configuration
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
